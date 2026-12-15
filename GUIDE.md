@@ -21,7 +21,8 @@ Technical details for developers are in [README.md](README.md).
 After enabling, the menu **Settings → Security → Email Protection** appears with two pages:
 
 - **Protection settings**: all module settings,
-- **Information**: the module status (active / inactive) and a short description.
+- **Information**: an overview of the current settings (with a warning when protection or automatic detection is
+  off), a description of both modes, places without protection and how to check that protection works.
 
 ## 2. Two protection modes
 
@@ -117,5 +118,6 @@ administrators (**Security → Roles**).
 | The button or alternative text is in a different language than the site | Clear **Alternative text** and **Reveal button text** to use the default text in the language of the site, or enter your own text (chapter 3). |
 | An address typed in an article is readable in the page source | Turn on **Automatically detect emails in content** (chapter 3). |
 | `[e-mail]` appears instead of the address in the page title or in the social media description | This is intentional. Mostly bots read these places, so the address is replaced permanently. |
+| After switching to *Reveal on click*, an address is still visible somewhere without a click | That place is not protected by the module but by the template's own code. Ask your developer to insert the address with the module's `ProtectedEmailAsync` helper. Also make sure the page was not loaded from the browser cache (Ctrl+F5). |
 | Google does not show the email in the business profile | Turn off **Remove emails from structured data (JSON-LD)**. |
 | A change in the advanced settings did nothing | These sections have no effect yet (chapter 3, Other sections). |

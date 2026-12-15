@@ -21,7 +21,8 @@ Technické podrobnosti pro vývojáře jsou v [README.cs.md](README.cs.md).
 Po zapnutí přibude v menu **Nastavení → Zabezpečení → Ochrana e-mailů** se dvěma stránkami:
 
 - **Nastavení ochrany**: všechna nastavení modulu,
-- **Informace**: stav modulu (aktivní / neaktivní) a stručný popis.
+- **Informace**: přehled aktuálního nastavení (s upozorněním, když je ochrana nebo automatická detekce vypnutá),
+  popis obou režimů, místa bez ochrany a postup ověření, že ochrana funguje.
 
 ## 2. Dva režimy ochrany
 
@@ -117,6 +118,7 @@ jen administrátorům (**Zabezpečení → Role**).
 | Tlačítko „Zobrazit e-mail“ nereaguje | Stejná příčina jako výše, nebo návštěvník překročil limit zobrazení. Po uplynutí časového okna (výchozí 10 minut) to půjde znovu. |
 | Adresa napsaná v textu článku je ve zdrojovém kódu čitelná | Zapněte **Automaticky detekovat e-maily v obsahu** (kapitola 3). |
 | V titulku stránky nebo v popisu pro sociální sítě je místo adresy `[e-mail]` | To je záměr. Tato místa čtou hlavně roboti, proto se adresa nahrazuje trvale. |
+| Po přepnutí na *Zobrazit po kliknutí* je adresa někde pořád vidět bez kliknutí | To místo nechrání modul, ale vlastní kód šablony. Požádejte vývojáře, ať adresu vloží pomocnou metodou modulu `ProtectedEmailAsync`. Zkontrolujte také, že se stránka nenačetla z mezipaměti prohlížeče (Ctrl+F5). |
 | Google neukazuje e-mail v kartě firmy | Vypněte **Odstranit e-maily ze strukturovaných dat (JSON-LD)**. |
 | Změna v pokročilých nastaveních nic neudělala | Tyto sekce zatím nemají vliv (kapitola 3, Ostatní sekce). |
 | Text tlačítka nebo náhradní text je v jiném jazyce než web | Vymažte pole **Náhradní text** a **Text tlačítka pro zobrazení**. Použije se výchozí text v jazyce webu. Případně zadejte vlastní text (kapitola 3). |

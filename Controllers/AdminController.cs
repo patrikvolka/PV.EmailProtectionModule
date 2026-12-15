@@ -15,6 +15,11 @@ namespace PV.EmailProtectionModule.Controllers
         private readonly IEmailProtectionService _emailProtectionService;
         private readonly IAuthorizationService _authorizationService;
 
+        /// <summary>
+        /// Vytvoří controller informační stránky.
+        /// </summary>
+        /// <param name="emailProtectionService">Služba ochrany e-mailů (čtení nastavení).</param>
+        /// <param name="authorizationService">Kontrola oprávnění.</param>
         public AdminController(
             IEmailProtectionService emailProtectionService,
             IAuthorizationService authorizationService)
@@ -23,17 +28,19 @@ namespace PV.EmailProtectionModule.Controllers
             _authorizationService = authorizationService;
         }
 
+        /// <summary>
+        /// Zobrazí informační stránku s aktuálním stavem nastavení, popisem režimů a návodem k použití.
+        /// </summary>
+        /// <returns>View s modelem <see cref="Models.EmailProtectionSettings"/>, nebo Forbid bez oprávnění.</returns>
         public async Task<IActionResult> EmailProtectionInfo()
         {
-            // Kontrola oprávnění pomocí OrchardCore Permission systému
             if (!await _authorizationService.AuthorizeAsync(User, Permissions.ManageEmailProtection))
             {
                 return Forbid();
             }
 
-            var isEnabled = await _emailProtectionService.IsEnabledAsync();
-            ViewData["IsEnabled"] = isEnabled;
-            return View();
+            var settings = await _emailProtectionService.GetSettingsAsync();
+            return View(settings);
         }
     }
 }

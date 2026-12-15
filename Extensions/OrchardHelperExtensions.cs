@@ -21,7 +21,9 @@ namespace PV.EmailProtectionModule.Extensions
         /// <param name="email">Emailová adresa</param>
         /// <param name="displayText">Prostý text, který se zobrazí, když je ochrana vypnutá (volitelné)</param>
         /// <param name="mode">Režim ochrany pro tuto adresu; null = režim z nastavení</param>
-        public static async Task<IHtmlContent> ProtectedEmailAsync(this IOrchardHelper orchardHelper, string email, string? displayText = null, EmailProtectionMode? mode = null)
+        /// <param name="showIcon">Zobrazit ikonu obálky; null = podle nastavení (false, když má šablona vlastní ikonu)</param>
+        /// <returns>Chráněný element, nebo prostý mailto odkaz, když je ochrana vypnutá nebo modul není zapnutý.</returns>
+        public static async Task<IHtmlContent> ProtectedEmailAsync(this IOrchardHelper orchardHelper, string email, string? displayText = null, EmailProtectionMode? mode = null, bool? showIcon = null)
         {
             if (string.IsNullOrEmpty(email))
                 return HtmlString.Empty;
@@ -36,7 +38,7 @@ namespace PV.EmailProtectionModule.Extensions
                 }
 
                 // Výstup služby je sestaven přes TagBuilder, tj. již escapovaný
-                return new HtmlString(await emailProtectionService.CreateProtectedEmailElementAsync(email, mode));
+                return new HtmlString(await emailProtectionService.CreateProtectedEmailElementAsync(email, mode, showIcon));
             }
             catch
             {

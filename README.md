@@ -202,7 +202,7 @@ In a Razor template, add the namespaces first:
 @using PV.EmailProtectionModule.Models
 ```
 
-### `Orchard.ProtectedEmailAsync(email, displayText, mode)` (recommended)
+### `Orchard.ProtectedEmailAsync(email, displayText, mode, showIcon)` (recommended)
 
 Uses the admin settings: mode, key, CSS class, texts and icon.
 
@@ -211,9 +211,15 @@ Uses the admin settings: mode, key, CSS class, texts and icon.
 
 @* Always "Reveal on click" for this address, regardless of the global mode *@
 @await Orchard.ProtectedEmailAsync("director@example.com", mode: EmailProtectionMode.RevealOnClick)
+
+@* The template has its own icon – do not add the module's icon *@
+@await Orchard.ProtectedEmailAsync("info@example.com", showIcon: false)
 ```
 
-- When protection is **off**, it returns a plain `mailto:` link with `displayText` (or the address) as text.
+- `showIcon` overrides the **Show email icon** setting for this address (`null` = according to the settings).
+- **Do not encode the address with your own code** in templates (`data-encoded`). The module does not process an
+  already encoded element and the script always decodes it, so reveal-on-click mode would not apply to it.
+- When protection is **off** (or the module feature is not enabled), it returns a plain `mailto:` link with `displayText` (or the address) as text.
 - When protection is **on**, `displayText` is not used. The fallback text or the button text is shown.
 
 ### `Orchard.ProtectedEmailLink(email, linkText, key)`
@@ -532,6 +538,9 @@ The module has no background tasks.
 | script `EmailProtection` | `~/PV.EmailProtectionModule/js/email-protection.js` (end of page) |
 | style `EmailProtection` | `~/PV.EmailProtectionModule/css/email-protection.css` |
 
+The stylesheet contains no texts or icons (`content: …`). Texts come from the settings and are translated through
+`.po` files; the icon is controlled by the **Show email icon** setting and the `showIcon` parameter.
+
 The resources have no `SetVersion` and no minified variants. The settings editor loads
 `css/admin-settings.css` and `js/admin-settings.js` directly with `<link>`/`<script>` tags.
 
@@ -554,11 +563,7 @@ The resources have no `SetVersion` and no minified variants. The settings editor
 ### Known code limitations
 
 - Settings fields without implementation (see [Settings that are not implemented yet](#settings-that-are-not-implemented-yet))
-  are still shown in the editor, and the information page lists them as "available features".
-- The information page (`EmailProtectionInfo.cshtml`) is outdated:
-  - it describes only obfuscation,
-  - it shows manual per-character encoding that does not work for non-ASCII addresses,
-  - it claims "SEO friendly – search engines do not see the email", even though Google runs JavaScript.
+  are still shown in the editor. The information page points this out.
 - The version in `Manifest.cs` is `3.0.0`, in the csproj `3.0.1`.
 - Not all types and public members have XML documentation.
 

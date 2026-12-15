@@ -585,10 +585,16 @@ namespace PV.EmailProtectionModule.Services
         public string EncodeEmail(string email, int key)
             => EmailProtectionUtility.EncodeEmail(email, key);
 
+        /// <inheritdoc/>
         public Task<string> CreateProtectedEmailElementAsync(string email)
-            => CreateProtectedEmailElementAsync(email, null);
+            => CreateProtectedEmailElementAsync(email, null, null);
 
-        public async Task<string> CreateProtectedEmailElementAsync(string email, EmailProtectionMode? mode)
+        /// <inheritdoc/>
+        public Task<string> CreateProtectedEmailElementAsync(string email, EmailProtectionMode? mode)
+            => CreateProtectedEmailElementAsync(email, mode, null);
+
+        /// <inheritdoc/>
+        public async Task<string> CreateProtectedEmailElementAsync(string email, EmailProtectionMode? mode, bool? showIcon)
         {
             if (string.IsNullOrEmpty(email))
                 return string.Empty;
@@ -601,9 +607,9 @@ namespace PV.EmailProtectionModule.Services
             var effectiveMode = mode ?? settings.ProtectionMode;
 
             var content = new HtmlContentBuilder();
-            if (settings.ShowEmailIcon)
+            if (showIcon ?? settings.ShowEmailIcon)
             {
-                content.AppendHtml(@"<i class=""bi bi-envelope""></i> ");
+                content.AppendHtml(@"<i class=""bi bi-envelope"" aria-hidden=""true""></i> ");
             }
 
             if (effectiveMode == EmailProtectionMode.RevealOnClick)

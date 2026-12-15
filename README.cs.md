@@ -202,7 +202,7 @@ V Razor šabloně nejdřív přidejte namespace:
 @using PV.EmailProtectionModule.Models
 ```
 
-### `Orchard.ProtectedEmailAsync(email, displayText, mode)` (doporučeno)
+### `Orchard.ProtectedEmailAsync(email, displayText, mode, showIcon)` (doporučeno)
 
 Použije nastavení z administrace: režim, klíč, CSS třídu, texty a ikonu.
 
@@ -211,9 +211,15 @@ Použije nastavení z administrace: režim, klíč, CSS třídu, texty a ikonu.
 
 @* Pro tuto adresu vždy "Zobrazit po kliknutí", bez ohledu na globální režim *@
 @await Orchard.ProtectedEmailAsync("reditel@firma.cz", mode: EmailProtectionMode.RevealOnClick)
+
+@* Šablona má vlastní ikonu – ikonu modulu nepřidávat *@
+@await Orchard.ProtectedEmailAsync("info@firma.cz", showIcon: false)
 ```
 
-- Když je ochrana **vypnutá**, vrátí běžný `mailto:` odkaz s textem `displayText` (nebo adresou).
+- `showIcon` přepíše volbu **Zobrazit ikonu e-mailu** pro tuto adresu (`null` = podle nastavení).
+- Adresu v šabloně **nekódujte vlastním kódem** (`data-encoded`). Modul už zakódovaný element nezpracovává a skript ho
+  vždy dekóduje, takže by se na něj nevztahoval režim „Zobrazit po kliknutí“.
+- Když je ochrana **vypnutá** (nebo feature modulu není zapnutá), vrátí běžný `mailto:` odkaz s textem `displayText` (nebo adresou).
 - Když je ochrana **zapnutá**, `displayText` se nepoužije. Zobrazí se náhradní text, nebo text tlačítka.
 
 ### `Orchard.ProtectedEmailLink(email, linkText, key)`
@@ -532,6 +538,9 @@ Background tasky modul nemá.
 | skript `EmailProtection` | `~/PV.EmailProtectionModule/js/email-protection.js` (na konci stránky) |
 | styl `EmailProtection` | `~/PV.EmailProtectionModule/css/email-protection.css` |
 
+Styl neobsahuje žádné texty ani ikony (`content: …`). Texty se berou z nastavení a překládají se přes `.po`, ikonu
+řídí volba **Zobrazit ikonu e-mailu** a parametr `showIcon`.
+
 Resources nemají `SetVersion` ani minifikované varianty. Editor nastavení načítá
 `css/admin-settings.css` a `js/admin-settings.js` přímo tagy `<link>`/`<script>`.
 
@@ -554,11 +563,7 @@ Resources nemají `SetVersion` ani minifikované varianty. Editor nastavení na�
 ### Známá omezení kódu
 
 - Pole nastavení bez implementace (část [Nastavení, která zatím nejsou implementována](#nastavení-která-zatím-nejsou-implementována))
-  se dál zobrazují v editoru a nabízí je i informační stránka jako „dostupné funkce“.
-- Informační stránka (`EmailProtectionInfo.cshtml`) je zastaralá:
-  - popisuje jen obfuskaci,
-  - ukazuje ruční kódování po znacích, které nefunguje pro ne-ASCII adresy,
-  - tvrdí „SEO friendly – vyhledávače e-mail nevidí“, i když Google JavaScript spouští.
+  se dál zobrazují v editoru. Informační stránka na to upozorňuje.
 - Verze v `Manifest.cs` je `3.0.0`, v csproj `3.0.1`.
 - Typy a veřejné členy nemají všude XML dokumentaci.
 

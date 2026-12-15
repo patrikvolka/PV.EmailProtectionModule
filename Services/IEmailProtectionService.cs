@@ -46,5 +46,15 @@ namespace PV.EmailProtectionModule.Services
         /// (null = režim z nastavení). Výstup je escapované HTML.
         /// </summary>
         Task<string> CreateProtectedEmailElementAsync(string email, EmailProtectionMode? mode);
+
+        /// <summary>
+        /// Vytvoří chráněný HTML element pro email s režimem ochrany a zobrazením ikony pro tuto adresu.
+        /// Výstup je escapované HTML.
+        /// </summary>
+        /// <param name="email">E-mailová adresa (může obsahovat parametry, např. ?subject=…).</param>
+        /// <param name="mode">Režim ochrany; null = režim z nastavení.</param>
+        /// <param name="showIcon">Zobrazit ikonu obálky; null = podle nastavení.</param>
+        /// <returns>HTML chráněného elementu, nebo prostý mailto odkaz při vypnuté ochraně.</returns>
+        Task<string> CreateProtectedEmailElementAsync(string email, EmailProtectionMode? mode, bool? showIcon);
     }
 }
