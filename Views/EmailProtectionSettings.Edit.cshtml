@@ -1,0 +1,417 @@
+﻿@model PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel
+
+<!-- Opraveno: Nahrazení Style.Include a Script.Include standardními HTML tagy -->
+<link rel="stylesheet" href="~/PV.EmailProtectionModule/css/admin-settings.css" />
+
+<div class="email-protection-settings">
+    <div class="row">
+        <div class="col-12">
+            <div class="alert alert-info">
+                <i class="fa fa-info-circle"></i>
+                <strong>@T["Email Protection Module Settings"]</strong><br>
+                @T["Changes will take effect after restarting the application. Some settings may affect website performance."]
+            </div>
+        </div>
+    </div>
+
+    <!-- Základní nastavení -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="fa fa-cog text-primary"></i> @T["Basic Settings"]
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <fieldset class="form-group">
+                        <div class="form-check">
+                            <input asp-for="EnableEmailProtection" type="checkbox" class="form-check-input" />
+                            <label asp-for="EnableEmailProtection" class="form-check-label"></label>
+                            <span class="hint">@T["Enables or disables the entire email protection module."]</span>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-group">
+                        <label asp-for="EncryptionKey"></label>
+                        <input asp-for="EncryptionKey" type="number" min="1" max="255" class="form-control" />
+                        <span class="hint">@T["Number (1-255) used for XOR obfuscation of addresses. This is not encryption: the key is part of the page output, so its value does not affect the level of protection."]</span>
+                        <span asp-validation-for="EncryptionKey" class="text-danger"></span>
+                    </fieldset>
+
+                    <fieldset class="form-group">
+                        <label asp-for="ProtectedEmailClass"></label>
+                        <input asp-for="ProtectedEmailClass" class="form-control" />
+                        <span class="hint">@T["CSS class assigned to protected emails."]</span>
+                        <span asp-validation-for="ProtectedEmailClass" class="text-danger"></span>
+                    </fieldset>
+                </div>
+
+                <div class="col-md-6">
+                    <fieldset class="form-group">
+                        <label asp-for="FallbackText"></label>
+                        <input asp-for="FallbackText" class="form-control" placeholder="@T["[Email protected from spam bots]"]" />
+                        <span class="hint">@T["Text displayed when JavaScript is disabled."] @T["Leave empty to use the default text in the language of the page."]</span>
+                        <span asp-validation-for="FallbackText" class="text-danger"></span>
+                    </fieldset>
+
+                    <fieldset class="form-group">
+                        <div class="form-check">
+                            <input asp-for="AutoDetectEmails" type="checkbox" class="form-check-input" />
+                            <label asp-for="AutoDetectEmails" class="form-check-label"></label>
+                            <span class="hint">@T["Automatically detects and protects all emails in HTML content."]</span>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-group">
+                        <div class="form-check">
+                            <input asp-for="ShowEmailIcon" type="checkbox" class="form-check-input" />
+                            <label asp-for="ShowEmailIcon" class="form-check-label"></label>
+                            <span class="hint">@T["Displays an envelope icon before protected emails."]</span>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Režim a rozsah ochrany -->
+    <div class="card mb-4" id="protection-mode">
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="fa fa-user-shield text-primary"></i> @T["Protection mode"]
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <fieldset class="form-group">
+                        <label asp-for="ProtectionMode"></label>
+                        <select asp-for="ProtectionMode" class="form-control">
+                            <option value="@PV.EmailProtectionModule.Models.EmailProtectionMode.Obfuscation">@T["Obfuscation (automatic decoding)"]</option>
+                            <option value="@PV.EmailProtectionModule.Models.EmailProtectionMode.RevealOnClick">@T["Reveal on click (address loaded from server)"]</option>
+                        </select>
+                        <span class="hint">@T["Obfuscation stops simple bots and needs no action from visitors. Reveal on click keeps the address out of the page entirely; it is loaded from the server only after a visitor clicks, which also stops bots that run JavaScript but do not click."]</span>
+                    </fieldset>
+
+                    <fieldset class="form-group">
+                        <label asp-for="RevealText"></label>
+                        <input asp-for="RevealText" class="form-control" placeholder="@T["Show email"]" />
+                        <span class="hint">@T["Text of the button that reveals the address (reveal on click mode). Plain text only."] @T["Leave empty to use the default text in the language of the page."]</span>
+                        <span asp-validation-for="RevealText" class="text-danger"></span>
+                    </fieldset>
+
+                    <fieldset class="form-group">
+                        <label asp-for="RevealMaxRequests"></label>
+                        <input asp-for="RevealMaxRequests" type="number" min="1" max="1000" class="form-control" />
+                        <span asp-validation-for="RevealMaxRequests" class="text-danger"></span>
+                    </fieldset>
+
+                    <fieldset class="form-group">
+                        <label asp-for="RevealWindowMinutes"></label>
+                        <input asp-for="RevealWindowMinutes" type="number" min="1" max="1440" class="form-control" />
+                        <span class="hint">@T["How many addresses one IP address can reveal within this time window. Further requests are refused (HTTP 429)."]</span>
+                        <span asp-validation-for="RevealWindowMinutes" class="text-danger"></span>
+                    </fieldset>
+                </div>
+
+                <div class="col-md-6">
+                    <fieldset class="form-group">
+                        <div class="form-check">
+                            <input asp-for="ProtectAttributes" type="checkbox" class="form-check-input" />
+                            <label asp-for="ProtectAttributes" class="form-check-label"></label>
+                            <span class="hint">@T["Protects addresses in attributes such as title, alt, value, placeholder and data-*. JavaScript restores them after the page loads (obfuscation level, in both modes). In meta tags the address is replaced permanently."]</span>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-group">
+                        <div class="form-check">
+                            <input asp-for="ProtectStructuredData" type="checkbox" class="form-check-input" />
+                            <label asp-for="ProtectStructuredData" class="form-check-label"></label>
+                            <span class="hint">@T["Removes email properties from JSON-LD structured data (schema.org). Search engines will not see the address in structured data."]</span>
+                        </div>
+                    </fieldset>
+
+                    <div class="alert alert-light">
+                        @T["To exclude part of a page from protection, add the data-no-email-protection attribute to its element."]
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pokročilé nastavení -->
+    <div class="card mb-4" id="advanced-settings">
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="fa fa-tools text-warning"></i> @T["Advanced Settings"]
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <fieldset class="form-group">
+                        <label asp-for="ExcludedSelectors"></label>
+                        <textarea asp-for="ExcludedSelectors" class="form-control" rows="3" placeholder=".no-protection, #admin-panel, .exclude-email"></textarea>
+                        <span class="hint">@T["CSS selectors (comma-separated) where protection is not applied."]</span>
+                        <span asp-validation-for="ExcludedSelectors" class="text-danger"></span>
+                    </fieldset>
+
+                    <fieldset class="form-group">
+                        <div class="form-check">
+                            <input asp-for="EnableDebugMode" type="checkbox" class="form-check-input" />
+                            <label asp-for="EnableDebugMode" class="form-check-label"></label>
+                            <span class="hint">@T["Enables detailed logging for debugging purposes."]</span>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <div class="col-md-6">
+                    <fieldset class="form-group">
+                        <label asp-for="CustomJavaScript"></label>
+                        <textarea asp-for="CustomJavaScript" class="form-control code-editor" rows="4" placeholder="@T["// Custom JavaScript code to extend functionality"]"></textarea>
+                        <span class="hint">@T["Custom JavaScript code executed after decoding emails."]</span>
+                        <span asp-validation-for="CustomJavaScript" class="text-danger"></span>
+                    </fieldset>
+
+                    <fieldset class="form-group">
+                        <label asp-for="CustomCss"></label>
+                        <textarea asp-for="CustomCss" class="form-control code-editor" rows="4" placeholder="@T["/* Custom CSS styles */"]"></textarea>
+                        <span class="hint">@T["Custom CSS styles for protected emails."]</span>
+                        <span asp-validation-for="CustomCss" class="text-danger"></span>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cache a výkon -->
+    <div class="card mb-4" id="cache-performance">
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="fa fa-tachometer-alt text-success"></i> @T["Cache and Performance"]
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <fieldset class="form-group">
+                        <div class="form-check">
+                            <input asp-for="EnableCaching" type="checkbox" class="form-check-input" />
+                            <label asp-for="EnableCaching" class="form-check-label"></label>
+                            <span class="hint">@T["Stores encoding results in cache for better performance."]</span>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-group">
+                        <label asp-for="CacheExpirationMinutes"></label>
+                        <input asp-for="CacheExpirationMinutes" type="number" min="1" max="1440" class="form-control" />
+                        <span class="hint">@T["Cache expiration time in minutes (1-1440)"]</span>
+                        <span asp-validation-for="CacheExpirationMinutes" class="text-danger"></span>
+                    </fieldset>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="alert alert-light">
+                        <h6><i class="fa fa-lightbulb"></i> @T["Performance Tips:"]</h6>
+                        <ul class="mb-0">
+                            <li>@T["Enable caching for better performance"]</li>
+                            <li>@T["Shorter cache duration for frequently changing content"]</li>
+                            <li>@T["Longer cache duration for static content"]</li>
+                            <li>@T["Debug mode reduces performance"]</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logování -->
+    <div class="card mb-4" id="logging-monitoring">
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="fa fa-file-alt text-info"></i> @T["Logging and Monitoring"]
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <fieldset class="form-group">
+                        <div class="form-check">
+                            <input asp-for="EnableLogging" type="checkbox" class="form-check-input" />
+                            <label asp-for="EnableLogging" class="form-check-label"></label>
+                            <span class="hint">@T["Enables logging of module activities"]</span>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-group">
+                        <label asp-for="LogLevel"></label>
+                        <select asp-for="LogLevel" class="form-control" asp-items="Html.GetEnumSelectList<PV.EmailProtectionModule.ViewModels.LogLevel>()"></select>
+                        <span class="hint">@T["Logging level"]</span>
+                    </fieldset>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="alert alert-warning">
+                        <h6><i class="fa fa-exclamation-triangle"></i> @T["Warning:"]</h6>
+                        <p class="mb-0">@T["Logging may impact application performance. It is recommended to use it only for debugging or monitoring."]</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Whitelist/Blacklist -->
+    <div class="card mb-4" id="domain-filtering">
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="fa fa-filter text-secondary"></i> @T["Domain filtering (Whitelist/Blacklist)"]
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <fieldset class="form-group">
+                        <label asp-for="WhitelistDomains"></label>
+                        <textarea asp-for="WhitelistDomains" class="form-control" rows="4" placeholder="example.com, trusted-domain.org"></textarea>
+                        <span class="hint">@T["Domains (comma-separated) that will always be protected"]</span>
+                        <span asp-validation-for="WhitelistDomains" class="text-danger"></span>
+                    </fieldset>
+                </div>
+
+                <div class="col-md-6">
+                    <fieldset class="form-group">
+                        <label asp-for="BlacklistDomains"></label>
+                        <textarea asp-for="BlacklistDomains" class="form-control" rows="4" placeholder="spam-domain.com, untrusted.net"></textarea>
+                        <span class="hint">@T["Domains (comma-separated) that will never be protected"]</span>
+                        <span asp-validation-for="BlacklistDomains" class="text-danger"></span>
+                    </fieldset>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        <strong>@T["Filtering rules:"]</strong>
+                        <ul class="mb-0">
+                            <li>@T["Whitelist has priority over blacklist"]</li>
+                            <li>@T["Empty whitelist means all domains are allowed"]</li>
+                            <li>@T["Empty blacklist means no domains are blocked"]</li>
+                            <li>@T["Supports wildcards (*.example.com)"]</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Náhled konfigurace -->
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="fa fa-eye text-primary"></i> @T["Configuration Preview"]
+            </h5>
+        </div>
+        <div class="card-body">
+            <div id="config-preview" class="bg-light rounded p-3">
+                <!-- JavaScript vygeneruje náhled konfigurace -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Vložit PŘED <script src="~/PV.EmailProtectionModule/js/admin-settings.js"></script> -->
+<script>
+    // Globální lokalizační objekt pro admin-settings.js
+    window.EmailProtectionTranslations = {
+        // Validace
+        encryptionKeyError: '@T["Encoding key must be a number between 1 and 255"]',
+        validKey: '@T["Valid key"]',
+        protectionMode: '@T["Protection mode"]',
+        modeObfuscation: '@T["Obfuscation (automatic decoding)"]',
+        modeReveal: '@T["Reveal on click (address loaded from server)"]',
+        invalidCssClass: '@T["Invalid CSS class. Use only letters, numbers, hyphens and underscores."]',
+        validCssClass: '@T["Valid CSS class"]',
+        invalidSelectors: '@T["Invalid selectors"]',
+        validSelectorsSingular: '@T["valid selector"]',
+        validSelectorsFew: '@T["valid selectors"]',
+        validSelectorsMany: '@T["valid selectors"]',
+        
+        // Config preview
+        currentConfiguration: '@T["Current Configuration"]',
+        status: '@T["Status"]',
+        active: '@T["Active"]',
+        inactive: '@T["Inactive"]',
+        encryptionKey: '@T["Encoding Key"]',
+        cssClass: '@T["CSS Class"]',
+        autoDetection: '@T["Auto Detection"]',
+        emailIcon: '@T["Email Icon"]',
+        cache: '@T["Cache"]',
+        enabled: '@T["Enabled"]',
+        disabled: '@T["Disabled"]',
+        debugMode: '@T["Debug Mode"]',
+        on: '@T["On"]',
+        off: '@T["Off"]',
+        logging: '@T["Logging"]',
+        whitelistDomains: '@T["Whitelist Domains"]',
+        blacklistDomains: '@T["Blacklist Domains"]',
+        domains: '@T["domains"]',
+        sampleHtml: '@T["Sample Generated HTML"]',
+        yes: '@T["Yes"]',
+        no: '@T["No"]',
+        minutes: '@T["min"]',
+        
+        // Buttons & Actions
+        randomKey: '@T["Random Key"]',
+        testEncryption: '@T["Test Encoding"]',
+        exportConfig: '@T["Export Configuration"]',
+        importConfig: '@T["Import Configuration"]',
+        
+        // Test functionality
+        testFunctionality: '@T["Functionality test"]',
+        testEmail: '@T["Test email"]',
+        enterEmail: '@T["Enter email for test"]',
+        result: '@T["Result"]',
+        clickTestToShowResult: '@T["Click \"Test Encoding\" to show the result."]',
+        enterEmailAddress: '@T["Enter email address."]',
+        originalEmail: '@T["Original email"]',
+        encoded: '@T["Encoded"]',
+        html: '@T["HTML"]',
+        
+        // Import/Export
+        importExportConfig: '@T["Import/Export configuration"]',
+        exportConfiguration: '@T["Export configuration"]',
+        importConfiguration: '@T["Import configuration"]',
+        configImportedSuccess: '@T["Configuration imported successfully!"]',
+        configImportError: '@T["Error importing configuration:"]',
+    };
+</script>
+
+<script src="~/PV.EmailProtectionModule/js/admin-settings.js"></script>
+
+<!-- Náhled konfigurace generuje admin-settings.js (hodnoty vkládá escapované) -->
+
+<script>
+    // Smooth scroll k hash anchor při načtení stránky
+    if (window.location.hash) {
+        setTimeout(function() {
+            // getElementById místo querySelector – hash z URL se neinterpretuje jako CSS selektor
+            const element = document.getElementById(decodeURIComponent(window.location.hash.substring(1)));
+            if (element) {
+                const navbarHeight = 52; // Výška navigace
+                const offset = 8; // Další mezera
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - navbarHeight - offset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+
+                // Volitelně: zvýraznění sekce
+                element.classList.add('highlight-section');
+                setTimeout(() => element.classList.remove('highlight-section'), 2000);
+            }
+        }, 100);
+    }
+</script>

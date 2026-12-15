@@ -1,0 +1,241 @@
+﻿@{
+    ViewData["Title"] = "Email Protection Module";
+    bool isEnabled = ViewData["IsEnabled"] as bool? ?? false;
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <h1><i class="fa fa-shield-alt text-primary"></i> @T["Email Protection Module"]</h1>
+            <p class="lead">@T["Automatic protection of email addresses from spam bots using XOR obfuscation"]</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fa fa-info-circle"></i> @T["Module status"]
+                        @if (isEnabled)
+                        {
+                            <span class="badge badge-success text-success">@T["ACTIVE"]</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-warning text-warning">@T["INACTIVE"]</span>
+                        }
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @if (isEnabled)
+                    {
+                        <div class="alert alert-success">
+                            @T["<strong> The module is active!</strong><br>Email addresses are automatically protected from spam bots."]
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            @T["<strong> The module is inactive!</strong><br>Email addresses are not protected from spam bots."]
+                            <a asp-action="Index" asp-controller="Admin" asp-area="OrchardCore.Settings" asp-route-groupId="emailprotection" class="alert-link">@T["Go to settings"]</a> @T["to activate the module."]
+                        </div>
+                    }
+                    
+                    <div class="alert alert-info">
+                        <i class="fa fa-user-shield"></i> <strong>@T["Permissions:"]</strong> 
+                        @T["This page is protected by the <code>ManageEmailProtection</code> permission. By default, only the Administrator role has access."]
+                    </div>
+                    
+                    <h6>@T["How the module works:"]</h6>
+                    <ol>
+                        <li>@T["Email addresses are encoded (obfuscated) on the server using XOR. This is not encryption: the key is part of the page."]</li>
+                        <li>@T["In HTML, a fallback text is displayed instead of the actual email."]</li>
+                        <li>@T["JavaScript in the browser decodes the email and creates a clickable link."]</li>
+                        <li>@T["Simple bots that do not run JavaScript see only the encoded content. Advanced bots can decode the address."]</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fa fa-cogs"></i> @T["Quick Settings"]</h5>
+                </div>
+                <div class="card-body">
+                    @if (!isEnabled)
+                    {
+                        <div class="alert alert-warning">
+                            @Html.Raw(T["<strong> The module is inactive!</strong><br>Email addresses are not protected from spam bots."])
+                            <a asp-action="Index" asp-controller="Admin" asp-area="OrchardCore.Settings" asp-route-groupId="emailprotection" class="btn btn-warning btn-sm mt-2">@T["Activate module"]</a>
+                        </div>
+                    }
+                    
+                    <div class="list-group list-group-flush">
+                        <a asp-action="Index" asp-controller="Admin" asp-area="OrchardCore.Settings" asp-route-groupId="emailprotection" class="list-group-item list-group-item-action">
+                            <i class="fa fa-cog"></i> @T["Basic Settings"]
+                        </a>
+                        <a asp-action="Index" asp-controller="Admin" asp-area="OrchardCore.Settings" asp-route-groupId="emailprotection" asp-fragment="advanced-settings" class="list-group-item list-group-item-action">
+                            <i class="fa fa-tools"></i> @T["Advanced Settings"]
+                        </a>
+                        <a asp-action="Index" asp-controller="Admin" asp-area="OrchardCore.Settings" asp-route-groupId="emailprotection" asp-fragment="cache-performance" class="list-group-item list-group-item-action">
+                            <i class="fa fa-gauge"></i> @T["Cache and Performance"]
+                        </a>
+                        <a asp-action="Index" asp-controller="Admin" asp-area="OrchardCore.Settings" asp-route-groupId="emailprotection" asp-fragment="logging-monitoring" class="list-group-item list-group-item-action">
+                            <i class="fa fa-file-alt"></i> @T["Logging and Monitoring"]
+                        </a>
+                        <a asp-action="Index" asp-controller="Admin" asp-area="OrchardCore.Settings" asp-route-groupId="emailprotection" asp-fragment="domain-filtering" class="list-group-item list-group-item-action">
+                            <i class="fa fa-eye"></i> @T["Domain Filtering"]
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Použití v kódu -->
+    <div class="row mt-4">
+          <div class="col-12">
+                  <div class="card mt-3">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fa fa-code"></i> @T["Usage in Code"]</h5>
+                </div>
+                <div class="card-body">
+                    <h6>@T["1. Using the Utility class:"]</h6>
+                    <pre class="bg-light rounded p-2"><code>@@using PV.EmailProtectionModule.Utilities
+
+@@EmailProtectionUtility.CreateProtectedEmailHtml("test@@example.com")</code></pre>
+
+                    <h6>@T["2. Inline function in Razor:"]</h6>
+                    <pre class="bg-light rounded p-2"><code>@@{
+    string EncodeEmail(string email, int key = 156) {
+        if (string.IsNullOrEmpty(email)) return "";
+        var result = key.ToString("x2");
+        foreach (char c in email)
+            result += ((int)c ^ key).ToString("x2");
+        return result;
+    }
+}
+
+&lt;span class="email-protected" 
+      data-encoded="@@EncodeEmail("email@@domain.com")"&gt;
+    [Email protected from spam bots]
+&lt;/span&gt;</code></pre>
+
+                    <h6>@T["3. JavaScript for decoding:"]</h6>
+                    <pre class="bg-light rounded p-2"><code>&lt;script src="~/PV.EmailProtectionModule/js/email-protection.js"&gt;&lt;/script&gt;</code></pre>
+                </div>
+            </div>
+          </div>
+    </div>
+
+    <!-- Pokročilé funkce -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fa fa-bolt text-warning"></i> @T["Available features"]</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6><i class="fa fa-cogs text-primary"></i> @T["Basic Settings"]</h6>
+                            <ul class="list-unstyled">
+                                <li>@T["Enable/disable module"]</li>
+                                <li>@T["Set encoding key"]</li>
+                                <li>@T["CSS class and replacement text"]</li>
+                                <li>@T["Automatic detection of email addresses in HTML code"]</li>
+                                <li>@T["Email icon"]</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <h6><i class="fa fa-tools text-warning"></i> @T["Advanced Options"]</h6>
+                            <ul class="list-unstyled">
+                                <li>@T["Excluded CSS selectors"]</li>
+                                <li>@T["Debug mode"]</li>
+                                <li>@T["Cache settings"]</li>
+                                <li>@T["Custom JavaScript/CSS"]</li>
+                                <li>@T["Logging"]</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <h6><i class="fa fa-vial text-info"></i> @T["Testing and Validation"]</h6>
+                            <ul class="list-unstyled">
+                                <li>@T["Test email protection"]</li>
+                                <li>@T["Settings validation"]</li>
+                                <li>@T["Random key generator"]</li>
+                                <li>@T["Preview result"]</li>
+                                <li>@T["Live feedback"]</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ostatní sekce... (zkráceno pro prostor) -->
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fa fa-check-circle text-success"></i> @T["Benefits"]</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li>@T["Protection against spam bots"]</li>
+                        <li>@T["Preservation of functionality for users"]</li>
+                        <li>@T["SEO friendly - search engines do not see email"]</li>
+                        <li>@T["Minimal performance impact"]</li>
+                        <li>@T["Responsive design"]</li>
+                        <li>@T["Support for screen readers"]</li>
+                        <li>@T["Permission management via OrchardCore"]</li>
+                        <li>@T["Advanced settings interface"]</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fa fa-wrench text-warning"></i> @T["Configuration Management"]</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>@T["Admin Interface"]:</strong></p>
+                    <ul class="mb-2">
+                        <li>@T["Clear forms"]</li>
+                        <li>@T["Input validation"]</li>
+                        <li>@T["Test functionality"]</li>
+                        <li>@T["Live preview"]</li>
+                    </ul>
+                    
+                    <p><strong>@T["Security"]:</strong></p>
+                    <ul class="mb-0">
+                        <li>@T["ManageEmailProtection permission"]</li>
+                        <li>@T["CSRF protection"]</li>
+                        <li>@T["Data validation"]</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+pre {
+    font-size: 0.85em;
+    max-height: 200px;
+    overflow-y: auto;
+}
+.badge {
+    font-size: 0.75em;
+}
+code {
+    color: #e83e8c;
+    background-color: #f8f9fa;
+}
+</style>

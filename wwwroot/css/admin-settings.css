@@ -1,0 +1,182 @@
+/* Email Protection Module - Admin Settings Styles */
+
+.email-protection-settings .card {
+    border: 1px solid #e3e6f0;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+    margin-bottom: 1.5rem;
+}
+
+.email-protection-settings .card-header {
+    background-color: #f8f9fc;
+    border-bottom: 1px solid #e3e6f0;
+}
+
+.email-protection-settings .card-header h5 {
+    color: #5a5c69;
+    font-weight: 600;
+}
+
+.email-protection-settings .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.email-protection-settings .form-group label {
+    font-weight: 600;
+    color: #5a5c69;
+    margin-bottom: 0.5rem;
+}
+
+.email-protection-settings .hint {
+    display: block;
+    font-size: 0.875rem;
+    color: #6c757d;
+    margin-top: 0.25rem;
+    font-style: italic;
+}
+
+.email-protection-settings .form-check {
+    margin-bottom: 0.75rem;
+}
+
+.email-protection-settings .form-check-label {
+    font-weight: 600;
+    color: #5a5c69;
+}
+
+.email-protection-settings .code-editor {
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.875rem;
+    background-color: #f8f9fa;
+}
+
+.email-protection-settings .alert {
+    border-radius: 0.5rem;
+}
+
+.email-protection-settings .alert-info {
+    background-color: #d1ecf1;
+    border-color: #bee5eb;
+    color: #0c5460;
+}
+
+.email-protection-settings .alert-warning {
+    background-color: #fff3cd;
+    border-color: #ffeaa7;
+    color: #856404;
+}
+
+.email-protection-settings .alert-light {
+    background-color: #fefefe;
+    border-color: #fdfdfe;
+    color: #818182;
+}
+
+.email-protection-settings #config-preview {
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.875rem;
+    border: 1px solid #dee2e6;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.email-protection-settings .text-primary {
+    color: #4e73df !important;
+}
+
+.email-protection-settings .text-warning {
+    color: #f6c23e !important;
+}
+
+.email-protection-settings .text-success {
+    color: #1cc88a !important;
+}
+
+.email-protection-settings .text-info {
+    color: #36b9cc !important;
+}
+
+.email-protection-settings .text-secondary {
+    color: #858796 !important;
+}
+
+.highlight-section {
+    animation: highlightFade 2s ease-in-out;
+}
+
+@keyframes highlightFade {
+    0% {
+        background-color: #fff3cd;
+    }
+
+    100% {
+        background-color: transparent;
+    }
+}
+
+#advaced-settings,
+#cache-performance,
+#logging-monitoring,
+#domain-filtering {
+    scroll-margin-top: 60px;
+}
+
+/* Responzivní úpravy */
+@media (max-width: 768px) {
+    .email-protection-settings .card {
+        margin-bottom: 1rem;
+    }
+    
+    .email-protection-settings .form-group {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Animace pro smooth scrolling */
+.email-protection-settings {
+    scroll-behavior: smooth;
+}
+
+/* Zvýraznění aktivních prvků */
+.email-protection-settings .form-control:focus {
+    border-color: #4e73df;
+    box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+}
+
+.email-protection-settings .form-check-input:focus {
+    border-color: #4e73df;
+    box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+}
+
+/* Tooltip styly */
+.email-protection-settings [data-toggle="tooltip"] {
+    cursor: help;
+    border-bottom: 1px dotted #6c757d;
+}
+
+/* Loading overlay */
+.email-protection-settings .loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.email-protection-settings .loading-spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #4e73df;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

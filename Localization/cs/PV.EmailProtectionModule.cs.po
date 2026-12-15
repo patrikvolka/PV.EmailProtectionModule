@@ -1,0 +1,1070 @@
+# Czech translations for PV.EmailProtectionModule
+msgid ""
+msgstr ""
+"Plural-Forms: nplurals=4; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 3;\n"
+"Project-Id-Version: PV.EmailProtectionModule 3.0.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Czech\n"
+"Language: cs_CZ\n"
+"PO-Revision-Date: 2026-04-16 12:00\n"
+
+# Admin menu texts
+#: PV.EmailProtectionModule\AdminMenu.cs:17
+msgctxt "PV.EmailProtectionModule.AdminMenu"
+msgid "Email Protection"
+msgstr "Ochrana e-mailů"
+
+#: PV.EmailProtectionModule\AdminMenu.cs:19
+msgctxt "PV.EmailProtectionModule.AdminMenu"
+msgid "Protection settings"
+msgstr "Nastavení ochrany"
+
+#: PV.EmailProtectionModule\AdminMenu.cs:25
+msgctxt "PV.EmailProtectionModule.AdminMenu"
+msgid "Information"
+msgstr "Informace"
+
+# ViewModel texts
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:7
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Enable Email Protection"
+msgstr "Povolit ochranu e-mailů"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:10
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Encoding Key"
+msgstr "Kódovací klíč"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:11
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Encoding Key must be between 1 and 255"
+msgstr "Kódovací klíč musí být mezi 1 a 255"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:14
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "CSS class for protected emails"
+msgstr "CSS třída pro chráněné e-maily"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:15
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "CSS class for protected emails can have a maximum of 100 characters"
+msgstr "CSS třída pro chráněné e-maily může mít maximálně 100 znaků"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:18
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Alternative text"
+msgstr "Náhradní text"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:19
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Alternative text can have a maximum of 200 characters"
+msgstr "Náhradní text může mít maximálně 200 znaků"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:20
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "[Email protected from spam bots]"
+msgstr "[E-mail chráněn před spam boty]"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:22
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Automatically detect emails in content"
+msgstr "Automaticky detekovat e-maily v obsahu"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:25
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Show email icon"
+msgstr "Zobrazit ikonu e-mailu"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:28
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Excluded CSS selectors"
+msgstr "Vyloučené CSS selektory"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:29
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Excluded selectors can have a maximum of 500 characters"
+msgstr "Vyloučené selektory mohou mít maximálně 500 znaků"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:32
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Enable debug mode"
+msgstr "Povolit režim ladění"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:35
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Custom JavaScript"
+msgstr "Vlastní JavaScript"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:36
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Custom JavaScript can have a maximum of 2000 characters"
+msgstr "Vlastní JavaScript může mít maximálně 2000 znaků"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:39
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Custom CSS"
+msgstr "Vlastní CSS"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:40
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Custom CSS can have a maximum of 2000 characters"
+msgstr "Vlastní CSS může mít maximálně 2000 znaků"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:43
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Enable caching"
+msgstr "Povolit cachování"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:46
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Cache expiration time (minutes)"
+msgstr "Doba expirace cache (minuty)"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:47
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Cache expiration time must be between 1 and 1440 minutes"
+msgstr "Doba expirace cache musí být mezi 1 a 1440 minutami"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:50
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Enable logging"
+msgstr "Povolit logování"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:53
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Logging level"
+msgstr "Úroveň logování"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:56
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Whitelist domains"
+msgstr "Domény na whitelistu"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:57
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Whitelist domains can have a maximum of 1000 characters"
+msgstr "Domény na whitelistu mohou mít maximálně 1000 znaků"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:60
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Blacklist domains"
+msgstr "Domény na blacklistu"
+
+#: PV.EmailProtectionModule\ViewModels\EmailProtectionSettingsViewModel.cs:61
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Blacklist domains can have a maximum of 1000 characters"
+msgstr "Domény na blacklistu mohou mít maximálně 1000 znaků"
+
+# Settings page texts
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:11
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Email Protection Module Settings"
+msgstr "Nastavení modulu ochrany e-mailů"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:12
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Changes will take effect after restarting the application. Some settings may affect website performance."
+msgstr "Změny se projeví po restartu aplikace. Některá nastavení mohou ovlivnit výkon webu."
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:21
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Basic Settings"
+msgstr "Základní nastavení"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:31
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Enables or disables the entire email protection module."
+msgstr "Povolit nebo zakázat celý modul ochrany e-mailů."
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:38
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Number (1-255) used for XOR obfuscation of addresses. This is not encryption: the key is part of the page output, so its value does not affect the level of protection."
+msgstr "Číslo (1-255) použité pro XOR obfuskaci adres. Nejde o šifrování: klíč je součástí výstupu stránky, takže jeho hodnota úroveň ochrany neovlivňuje."
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:45
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "CSS class assigned to protected emails."
+msgstr "CSS třída přiřazená chráněným e-mailům."
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:54
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Text displayed when JavaScript is disabled."
+msgstr "Text zobrazený, když je JavaScript zakázán."
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:62
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Automatically detects and protects all emails in HTML content."
+msgstr "Automaticky detekuje a chrání všechny e-maily v HTML obsahu."
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:70
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Displays an envelope icon before protected emails."
+msgstr "Zobrazuje ikonu obálky před chráněnými e-maily."
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:82
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Advanced Settings"
+msgstr "Pokročilá nastavení"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:91
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "CSS selectors (comma-separated) where protection is not applied."
+msgstr "CSS selektory (oddělené čárkou), kde se ochrana neuplatňuje."
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:99
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Enables detailed logging for debugging purposes."
+msgstr "Povolit podrobné logování pro účely ladění."
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:107
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "// Custom JavaScript code to extend functionality"
+msgstr "// Vlastní JavaScriptový kód pro rozšíření funkcionality"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:108
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Custom JavaScript code executed after decoding emails."
+msgstr "Vlastní JavaScriptový kód vykonávaný po dekódování e-mailů."
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:114
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "/* Custom CSS styles */"
+msgstr "/* Vlastní CSS styly */"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:115
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Custom CSS styles for protected emails."
+msgstr "Vlastní CSS styly pro chráněné e-maily."
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:127
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Cache and Performance"
+msgstr "Cache a výkon"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:137
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Stores encoding results in cache for better performance."
+msgstr "Ukládá výsledky kódování do cache pro lepší výkon."
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:144
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Cache expiration time in minutes (1-1440)"
+msgstr "Doba expirace cache v minutách (1-1440)"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:151
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Performance Tips:"
+msgstr "Tipy pro výkon:"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:153
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Enable caching for better performance"
+msgstr "Povolit cachování pro lepší výkon"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:154
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Shorter cache duration for frequently changing content"
+msgstr "Krátká doba cache pro často měnící se obsah"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:155
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Longer cache duration for static content"
+msgstr "Dlouhá doba cache pro statický obsah"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:156
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Debug mode reduces performance"
+msgstr "Režim ladění snižuje výkon"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:168
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Logging and Monitoring"
+msgstr "Logování a monitorování"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:178
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Enables logging of module activities"
+msgstr "Povolit logování aktivit modulu"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:185
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Logging level"
+msgstr "Úroveň logování"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:191
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Warning:"
+msgstr "Upozornění:"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:192
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Logging may impact application performance. It is recommended to use it only for debugging or monitoring."
+msgstr "Logování může ovlivnit výkon aplikace. Doporučuje se používat pouze pro ladění nebo monitorování."
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:203
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Domain filtering (Whitelist/Blacklist)"
+msgstr "Filtrování domén (Whitelist/Blacklist)"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:212
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Domains (comma-separated) that will always be protected"
+msgstr "Domény (oddělené čárkou), které budou vždy chráněny"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:221
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Domains (comma-separated) that will never be protected"
+msgstr "Domény (oddělené čárkou), které nebudou nikdy chráněny"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:230
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Filtering rules:"
+msgstr "Pravidla filtrování:"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:232
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Whitelist has priority over blacklist"
+msgstr "Whitelist má přednost před blacklistem"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:233
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Empty whitelist means all domains are allowed"
+msgstr "Prázdný whitelist znamená všechny domény povoleny"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:234
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Empty blacklist means no domains are blocked"
+msgstr "Prázdný blacklist znamená, že žádné domény nejsou blokovány"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:235
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Supports wildcards (*.example.com)"
+msgstr "Podporuje zástupné znaky (*.example.com)"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:247
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Configuration Preview"
+msgstr "Náhled konfigurace"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:263
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Encoding key must be a number between 1 and 255"
+msgstr "Kódovací klíč musí být číslo mezi 1 a 255"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:264
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Valid key"
+msgstr "Platný klíč"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:268
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Invalid CSS class. Use only letters, numbers, hyphens and underscores."
+msgstr "Neplatná CSS třída. Používejte pouze písmena, čísla, pomlčky a podtržítka."
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:269
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Valid CSS class"
+msgstr "Platná CSS třída"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:270
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Invalid selectors"
+msgstr "Neplatné selektory"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:271
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "valid selector"
+msgstr "platný selektor"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:272
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "valid selectors"
+msgstr "platné selektory"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:273
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "valid selectors"
+msgstr "platných selektorů"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:276
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Current Configuration"
+msgstr "Aktuální konfigurace"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:277
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Status"
+msgstr "Stav"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:278
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Active"
+msgstr "Aktivní"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:279
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Inactive"
+msgstr "Neaktivní"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:280
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Encoding Key"
+msgstr "Kódovací klíč"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:281
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "CSS Class"
+msgstr "CSS Třída"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:282
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Auto Detection"
+msgstr "Automatická detekce"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:283
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Email Icon"
+msgstr "Ikona e-mailu"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:284
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Cache"
+msgstr "Cache"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:285
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Enabled"
+msgstr "Povoleno"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:286
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Disabled"
+msgstr "Zakázáno"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:287
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Debug Mode"
+msgstr "Režim ladění"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:288
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "On"
+msgstr "Zapnuto"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:289
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Off"
+msgstr "Vypnuto"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:290
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Logging"
+msgstr "Logování"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:291
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Whitelist Domains"
+msgstr "Domény na whitelistu"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:292
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Blacklist Domains"
+msgstr "Domény na blacklistu"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:293
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "domains"
+msgstr "domény"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:294
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Sample Generated HTML"
+msgstr "Ukázka vygenerovaného HTML"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:295
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Yes"
+msgstr "Ano"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:296
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "No"
+msgstr "Ne"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:297
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "min"
+msgstr "min"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:300
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Random Key"
+msgstr "Náhodný klíč"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:301
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Test Encoding"
+msgstr "Test kódování"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:302
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Export Configuration"
+msgstr "Exportovat konfiguraci"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:303
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Import Configuration"
+msgstr "Importovat konfiguraci"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:306
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Functionality test"
+msgstr "Test funkčnosti"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:307
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Test email"
+msgstr "Testovací e-mail"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:308
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Enter email for test"
+msgstr "Zadejte e-mail pro test"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:309
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Result"
+msgstr "Výsledek"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:310
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Click \"Test Encoding\" to show the result."
+msgstr "Klikněte na \"Test kódování\" pro zobrazení výsledku."
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:311
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Enter email address."
+msgstr "Zadejte e-mailovou adresu."
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:312
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Original email"
+msgstr "Původní e-mail"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:313
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Encoded"
+msgstr "Zakódovaný"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:314
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "HTML"
+msgstr "HTML"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:317
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Import/Export configuration"
+msgstr "Importovat/Exportovat konfiguraci"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:318
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Export configuration"
+msgstr "Exportovat konfiguraci"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:319
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Import configuration"
+msgstr "Importovat konfiguraci"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:320
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Configuration imported successfully!"
+msgstr "Konfigurace úspěšně importována!"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:321
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Error importing configuration:"
+msgstr "Chyba při importu konfigurace:"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:345
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Current configuration:"
+msgstr "Aktuální konfigurace:"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:347
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Status:"
+msgstr "Stav:"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:347
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Active"
+msgstr "Aktivní"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:347
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Inactive"
+msgstr "Neaktivní"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:348
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Encoding Key:"
+msgstr "Kódovací klíč:"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:349
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "CSS Class:"
+msgstr "CSS Třída:"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:350
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Cache:"
+msgstr "Cache:"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:350
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:351
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Enabled"
+msgstr "Povoleno"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:350
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:351
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Disabled"
+msgstr "Zakázáno"
+
+#: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:351
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Debug:"
+msgstr "Ladění:"
+
+
+# Email protection information page texts
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:9
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Email Protection Module"
+msgstr "Modul ochrany e-mailů"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:10
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Automatic protection of email addresses from spam bots using XOR obfuscation"
+msgstr "Automatická ochrana e-mailových adres před spam boty pomocí XOR obfuskace"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:19
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Module status"
+msgstr "Stav modulu"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:22
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "ACTIVE"
+msgstr "AKTIVNÍ"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:26
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "INACTIVE"
+msgstr "NEAKTIVNÍ"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:34
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "<strong> The module is active!</strong><br>Email addresses are automatically protected from spam bots."
+msgstr "<strong> Modul je aktivní!</strong><br>E-mailové adresy jsou automaticky chráněny před spam boty."
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:40
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "<strong> The module is inactive!</strong><br>Email addresses are not protected from spam bots."
+msgstr "<strong> Modul je neaktivní!</strong><br>E-mailové adresy nejsou chráněny před spam boty."
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:41
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Go to settings"
+msgstr "Přejít na nastavení"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:41
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "to activate the module."	
+msgstr "pro aktivaci modulu."
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:46
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Permissions:"
+msgstr "Oprávnění:"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:47
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "This page is protected by the <code>ManageEmailProtection</code> permission. By default, only the Administrator role has access."
+msgstr "Tato stránka je chráněna oprávněním <code>ManageEmailProtection</code>. Ve výchozím stavu má přístup pouze role Administrátor."
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:50
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "How the module works:"
+msgstr "Jak modul funguje:"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:52
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Email addresses are encoded (obfuscated) on the server using XOR. This is not encryption: the key is part of the page."
+msgstr "E-mailové adresy jsou na serveru zakódovány (obfuskovány) pomocí XOR. Nejde o šifrování: klíč je součástí stránky."
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:53
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "In HTML, a fallback text is displayed instead of the actual email."
+msgstr "V HTML se místo skutečného e-mailu zobrazuje náhradní text."
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:54
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "JavaScript in the browser decodes the email and creates a clickable link."
+msgstr "JavaScript v prohlížeči e-mail dekóduje a vytvoří klikací odkaz."
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:55
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Simple bots that do not run JavaScript see only the encoded content. Advanced bots can decode the address."
+msgstr "Jednoduché boty, které nespouštějí JavaScript, vidí jen zakódovaný obsah. Pokročilé boty dokážou adresu dekódovat."
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:64
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Quick Settings"
+msgstr "Rychlá nastavení"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:70
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "<strong> The module is inactive!</strong><br>Email addresses are not protected from spam bots."
+msgstr "<strong> Modul je neaktivní!</strong><br>E-mailové adresy nejsou chráněny před spam boty."
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:71
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Activate module"
+msgstr "Aktivovat modul"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:77
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Basic Settings"
+msgstr "Základní nastavení"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:80
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Advanced Settings"
+msgstr "Pokročilá nastavení"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:83
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Cache and Performance"
+msgstr "Cache a výkon"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:86
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Logging and Monitoring"
+msgstr "Logování a monitorování"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:89
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Domain Filtering"
+msgstr "Filtrování domén"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:102
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Usage in Code"
+msgstr "Použití v kódu"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:105
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "1. Using the Utility class:"
+msgstr "1. Použití třídy Utility:"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:110
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "2. Inline function in Razor:"
+msgstr "2. Inline funkce v Razor:"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:126
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "3. JavaScript for decoding:"
+msgstr "3. JavaScript pro dekódování:"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:138
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Available features"
+msgstr "Dostupné funkce"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:143
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Basic Settings"
+msgstr "Základní nastavení"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:145
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Enable/disable module"
+msgstr "Povolit/zakázat modul"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:146
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Set encoding key"
+msgstr "Nastavit kódovací klíč"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:147
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "CSS class and replacement text"
+msgstr "CSS třída a náhradní text"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:148
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Automatic detection of email addresses in HTML code"
+msgstr "Automatická detekce emailových adres v HTML kódu"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:149
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Email icon"
+msgstr "Ikona e-mailu"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:154
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Advanced Options"
+msgstr "Pokročilé možnosti"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:156
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Excluded CSS selectors"
+msgstr "Vyloučené CSS selektory"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:157
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Debug mode"
+msgstr "Režim ladění"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:158
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Cache settings"
+msgstr "Nastavení cache"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:159
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Custom JavaScript/CSS"
+msgstr "Vlastní JavaScript/CSS"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:160
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Logging"
+msgstr "Logování"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:165
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Testing and Validation"
+msgstr "Testování a ověřování"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:167
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Test email protection"
+msgstr "Test ochrany e-mailu"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:168
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Settings validation"
+msgstr "Ověření nastavení"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:169
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Random key generator"
+msgstr "Generátor náhodných klíčů"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:170
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Preview result"
+msgstr "Náhled výsledku"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:172
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Live feedback"
+msgstr "Živá zpětná vazba"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:185
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Benefits"
+msgstr "Výhody"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:189
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Protection against spam bots"
+msgstr "Ochrana před spam boty"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:190
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Preservation of functionality for users"
+msgstr "Zachování funkčnosti pro uživatele"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:191
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "SEO friendly - search engines do not see email"
+msgstr "SEO friendly - vyhledávače nevidí e-mail"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:192
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Minimal performance impact"
+msgstr "Minimální dopad na výkon"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:193
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Responsive design"
+msgstr "Responzivní design"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:194
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Support for screen readers"
+msgstr "Podpora pro čtečky obrazovky"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:195
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Permission management via OrchardCore"
+msgstr "Správa oprávnění přes OrchardCore"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:196
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Advanced settings interface"
+msgstr "Rozhraní pokročilého nastavení"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:205
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Configuration Management"
+msgstr "Správa konfigurace"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:208
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Admin Interface"
+msgstr "Administrátorské rozhraní"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:210
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Clear forms"
+msgstr "Čisté formuláře"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:211
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Input validation"
+msgstr "Ověření vstupu"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:212
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Test functionality"
+msgstr "Test funkčnosti"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:213
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Live preview"
+msgstr "Živý náhled"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:216
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Security"
+msgstr "Zabezpečení"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:218
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "ManageEmailProtection permission"
+msgstr "Oprávnění ManageEmailProtection"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:219
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "CSRF protection"
+msgstr "Ochrana proti CSRF"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:220
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Data validation"
+msgstr "Ověření dat"
+
+#: PV.EmailProtectionModule\Views\Admin\EmailProtectionInfo.cshtml:221
+msgctxt "PV.EmailProtectionModule.Views.Admin.EmailProtectionInfo"
+msgid "Audit log of changes"
+msgstr "Auditní záznam změn"
+# Režim "Zobrazit po kliknutí" a rozsah ochrany
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Protection mode"
+msgstr "Režim ochrany"
+
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Reveal button text"
+msgstr "Text tlačítka pro zobrazení"
+
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Reveal button text can have a maximum of 100 characters"
+msgstr "Text tlačítka pro zobrazení může mít maximálně 100 znaků"
+
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Maximum reveals per IP address"
+msgstr "Maximální počet zobrazení na IP adresu"
+
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Maximum reveals per IP address must be between 1 and 1000"
+msgstr "Maximální počet zobrazení na IP adresu musí být mezi 1 a 1000"
+
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Rate limit window (minutes)"
+msgstr "Časové okno limitu (minuty)"
+
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Rate limit window must be between 1 and 1440 minutes"
+msgstr "Časové okno limitu musí být mezi 1 a 1440 minutami"
+
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Protect emails in attributes"
+msgstr "Chránit e-maily v atributech"
+
+msgctxt "PV.EmailProtectionModule.ViewModels.EmailProtectionSettingsViewModel"
+msgid "Remove emails from structured data (JSON-LD)"
+msgstr "Odstranit e-maily ze strukturovaných dat (JSON-LD)"
+
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Protection mode"
+msgstr "Režim ochrany"
+
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Obfuscation (automatic decoding)"
+msgstr "Obfuskace (automatické dekódování)"
+
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Reveal on click (address loaded from server)"
+msgstr "Zobrazit po kliknutí (adresa se načte ze serveru)"
+
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Obfuscation stops simple bots and needs no action from visitors. Reveal on click keeps the address out of the page entirely; it is loaded from the server only after a visitor clicks, which also stops bots that run JavaScript but do not click."
+msgstr "Obfuskace zastaví jednoduché roboty a návštěvník nemusí nic dělat. Při zobrazení po kliknutí adresa ve stránce vůbec není; načte se ze serveru až po kliknutí návštěvníka, takže ji nezíská ani robot, který spouští JavaScript, ale neklikne."
+
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Text of the button that reveals the address (reveal on click mode). Plain text only."
+msgstr "Text tlačítka, které adresu zobrazí (režim zobrazení po kliknutí). Pouze prostý text."
+
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "How many addresses one IP address can reveal within this time window. Further requests are refused (HTTP 429)."
+msgstr "Kolik adres může jedna IP adresa v tomto časovém okně zobrazit. Další požadavky server odmítne (HTTP 429)."
+
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Protects addresses in attributes such as title, alt, value, placeholder and data-*. JavaScript restores them after the page loads (obfuscation level, in both modes). In meta tags the address is replaced permanently."
+msgstr "Chrání adresy v atributech jako title, alt, value, placeholder a data-*. JavaScript je po načtení stránky obnoví (úroveň obfuskace, v obou režimech). V meta tazích se adresa nahradí trvale."
+
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Removes email properties from JSON-LD structured data (schema.org). Search engines will not see the address in structured data."
+msgstr "Odstraní e-mailové vlastnosti ze strukturovaných dat JSON-LD (schema.org). Vyhledávače adresu ve strukturovaných datech neuvidí."
+
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "To exclude part of a page from protection, add the data-no-email-protection attribute to its element."
+msgstr "Chcete-li část stránky z ochrany vyloučit, přidejte jejímu elementu atribut data-no-email-protection."
+
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "[Email protected from spam bots]"
+msgstr "[E-mail chráněn před spam boty]"
+
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Show email"
+msgstr "Zobrazit e-mail"
+
+msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
+msgid "Leave empty to use the default text in the language of the page."
+msgstr "Ponechte prázdné, chcete-li použít výchozí text v jazyce stránky."
+
+# Výchozí texty na veřejných stránkách (při prázdném nastavení)
+msgctxt "PV.EmailProtectionModule.Services.EmailProtectionService"
+msgid "[Email protected from spam bots]"
+msgstr "[E-mail chráněn před spam boty]"
+
+msgctxt "PV.EmailProtectionModule.Services.EmailProtectionService"
+msgid "Show email"
+msgstr "Zobrazit e-mail"

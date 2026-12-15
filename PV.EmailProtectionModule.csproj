@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+		<AssemblyName>PV.EmailProtectionModule</AssemblyName>
+		<Product>PV.EmailProtectionModule</Product>
+		<Version>3.0.1</Version>
+		<AssemblyVersion>3.0.1.0</AssemblyVersion>
+		<FileVersion>3.0.1.0</FileVersion>
+		<InformationalVersion>3.0.1</InformationalVersion>
+
+		<!-- Volitelně můžete přidat i další metadata -->
+		<Company>Patrik Volka</Company>
+		<Authors>Patrik Volka</Authors>
+		<Copyright>Copyright © 2023 - 2026 Patrik Volka</Copyright>
+		<Description>OrchardCore modul pro ochranu e-mailů proti spamu a zneužití</Description>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+
+	</PropertyGroup>
+
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="HtmlAgilityPack" Version="1.13.0" />
+		<PackageReference Include="OrchardCore.DisplayManagement" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.Module.Targets" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.Navigation.Core" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.ResourceManagement" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.Settings" Version="3.0.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Localization\cs\" />
+	  <Folder Include="wwwroot\" />
+	</ItemGroup>
+
+</Project>
