@@ -15,7 +15,7 @@ Technické podrobnosti pro vývojáře jsou v [README.cs.md](README.cs.md).
 
 ## 1. Zapnutí modulu
 
-1. Otevřete **Nastavení → Funkce**.
+1. Otevřete **Nástroje → Funkce**.
 2. Vyhledejte **Email Protection** a klikněte na **Zapnout**.
 
 Po zapnutí přibude v menu **Nastavení → Zabezpečení → Ochrana e-mailů** se dvěma stránkami:
@@ -108,7 +108,7 @@ i kontaktní formulář.
 | **Manage Email Protection settings** | Nastavení ochrany a stránka Informace. Ve výchozím stavu ho má jen role **Administrator**. |
 
 Oprávnění je označené jako bezpečnostně citlivé, protože nastavení ovlivňuje všechny veřejné stránky. Přidělujte ho
-jen administrátorům (**Zabezpečení → Role**).
+jen administrátorům (**Řízení přístupu → Role**).
 
 ## 7. Časté problémy
 

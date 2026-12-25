@@ -1,0 +1,7 @@
+<Project>
+  <!--
+    NuGet imports only build/<PackageId>.props. OrchardCore.Module.Targets generates build/<AssemblyName>.props,
+    which registers the module in the host application, so it has to be imported from here.
+  -->
+  <Import Project="$(MSBuildThisFileDirectory)PV.EmailProtectionModule.props" />
+</Project>

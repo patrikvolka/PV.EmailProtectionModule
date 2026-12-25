@@ -1,0 +1,50 @@
+# Publishes the package to nuget.org when a version tag is pushed, e.g. v3.0.1.1.
+# Uses Trusted Publishing (OIDC), no long-lived API key is stored in the repository.
+name: Publish NuGet
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # needed to exchange the GitHub token for a temporary NuGet key
+    env:
+      PROJECT: PV.EmailProtectionModule.csproj
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      # The tag must be the csproj version, optionally followed by a package revision (3.0.1 or 3.0.1.N).
+      - name: Read version from tag
+        id: version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          base="$(dotnet msbuild "$PROJECT" -getProperty:Version)"
+          if [[ "$version" != "$base" && ! "$version" =~ ^"$base"\.[1-9][0-9]*$ ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match the project version $base (expected v$base or v$base.N)."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Pack
+        run: dotnet pack "$PROJECT" -c Release -o out -p:PackageVersion=${{ steps.version.outputs.version }}
+
+      - name: Log in to nuget.org
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }} # nuget.org profile name, not the e-mail address
+
+      - name: Push to nuget.org
+        run: dotnet nuget push "out/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json

@@ -15,7 +15,7 @@ Technical details for developers are in [README.md](README.md).
 
 ## 1. Enabling the module
 
-1. Open **Settings → Features**.
+1. Open **Tools → Features**.
 2. Find **Email Protection** and click **Enable**.
 
 After enabling, the menu **Settings → Security → Email Protection** appears with two pages:
@@ -107,7 +107,7 @@ also have a contact form on the site for them.
 | **Manage Email Protection settings** | Protection settings and the Information page. By default only the **Administrator** role has it. |
 
 The permission is marked as security sensitive because the settings affect every public page. Grant it only to
-administrators (**Security → Roles**).
+administrators (**Access Control → Roles**).
 
 ## 7. Troubleshooting
 

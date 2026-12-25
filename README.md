@@ -75,7 +75,7 @@ In both modes the **stored content does not change**. Protection is applied only
 
 Steps:
 
-1. Add the project to your solution and reference it from your web application.
+1. Install the package with `dotnet add package PatrikVolka.OrchardCore.EmailProtection`, or add the project to your solution and reference it from your web application. Do not use both in one website.
 2. In the admin, enable the **Email Protection** feature (category *Security*).
 3. Make sure your theme renders resources, typically `<resources type="Stylesheet" />` in `<head>` and `<resources type="FootScript" />` before `</body>`. Without them the script is not loaded and visitors see only the fallback text or a non-working button.
 4. **For reveal-on-click behind a reverse proxy** (IIS ARR, nginx, Cloudflare, load balancer), configure `ForwardedHeaders` in your application so that `HttpContext.Connection.RemoteIpAddress` holds the real visitor IP. Otherwise all visitors share one rate limit (the proxy's IP).
@@ -564,8 +564,26 @@ The resources have no `SetVersion` and no minified variants. The settings editor
 
 - Settings fields without implementation (see [Settings that are not implemented yet](#settings-that-are-not-implemented-yet))
   are still shown in the editor. The information page points this out.
-- The version in `Manifest.cs` is `3.0.0`, in the csproj `3.0.1`.
 - Not all types and public members have XML documentation.
+
+### Publishing to nuget.org
+
+Pushing a tag `v<version>` runs `.github/workflows/publish.yml`, which packs the module and uploads it to nuget.org:
+
+```shell
+git tag v3.0.1.1
+git push origin v3.0.1.1
+```
+
+- The tag must match `<Version>` in the csproj, optionally with a fourth number for the package revision. Only the
+  package version uses that number.
+- A published version cannot be overwritten. Use a higher fourth number for every further release.
+- The package ID is `PatrikVolka.OrchardCore.EmailProtection`, because the `PV.` prefix is reserved on nuget.org. The assembly
+  and the feature ID stay `PV.EmailProtectionModule`. `build/PatrikVolka.OrchardCore.EmailProtection.props` registers the module
+  in the host application; without it, the module would not appear in Features. Its name must match the package ID.
+- Sign-in uses nuget.org Trusted Publishing (workflow file `publish.yml`) and the repository secret `NUGET_USER`
+  with the nuget.org profile name.
+- `PACKAGE.md` is the readme shown on nuget.org. Its links must be absolute.
 
 ---
 

@@ -75,7 +75,7 @@ V obou režimech se **uložený obsah nemění**. Ochrana se uplatňuje jen při
 
 Postup:
 
-1. Přidejte projekt do řešení a referencujte ho z webové aplikace.
+1. Nainstalujte balíček příkazem `dotnet add package PatrikVolka.OrchardCore.EmailProtection`, nebo přidejte projekt do řešení a referencujte ho z webové aplikace. V jednom webu nepoužívejte obojí.
 2. V administraci zapněte feature **Email Protection** (kategorie *Security*).
 3. Ověřte, že šablona (theme) vykresluje resources, typicky `<resources type="Stylesheet" />` v `<head>` a `<resources type="FootScript" />` před `</body>`. Bez nich se nenačte skript a návštěvníci uvidí jen náhradní text nebo nefunkční tlačítko.
 4. **Pro režim „Zobrazit po kliknutí“ za reverzní proxy** (IIS ARR, nginx, Cloudflare, load balancer) nastavte v aplikaci `ForwardedHeaders`, aby `HttpContext.Connection.RemoteIpAddress` obsahovala skutečnou IP návštěvníka. Jinak všichni návštěvníci sdílí jeden limit (IP proxy).
@@ -564,8 +564,26 @@ Resources nemají `SetVersion` ani minifikované varianty. Editor nastavení na�
 
 - Pole nastavení bez implementace (část [Nastavení, která zatím nejsou implementována](#nastavení-která-zatím-nejsou-implementována))
   se dál zobrazují v editoru. Informační stránka na to upozorňuje.
-- Verze v `Manifest.cs` je `3.0.0`, v csproj `3.0.1`.
 - Typy a veřejné členy nemají všude XML dokumentaci.
+
+### Vydání na nuget.org
+
+Pushnutí tagu `v<verze>` spustí `.github/workflows/publish.yml`, který modul zabalí a nahraje na nuget.org:
+
+```shell
+git tag v3.0.1.1
+git push origin v3.0.1.1
+```
+
+- Tag musí odpovídat `<Version>` v csproj, volitelně se čtvrtým číslem pro revizi balíčku. To se použije jen
+  pro verzi balíčku.
+- Vydanou verzi nelze přepsat. Pro každé další vydání použijte vyšší čtvrté číslo.
+- ID balíčku je `PatrikVolka.OrchardCore.EmailProtection`, protože předpona `PV.` je na nuget.org rezervovaná. Název
+  sestavení i ID funkce zůstávají `PV.EmailProtectionModule`. Soubor `build/PatrikVolka.OrchardCore.EmailProtection.props`
+  registruje modul v hostitelské aplikaci, bez něj by se modul neobjevil ve Funkcích. Jeho název musí odpovídat ID balíčku.
+- Přihlášení zajišťuje Trusted Publishing na nuget.org (soubor workflow `publish.yml`) a secret repozitáře
+  `NUGET_USER` se jménem profilu na nuget.org.
+- `PACKAGE.md` je README zobrazené na nuget.org. Odkazy v něm musí být absolutní.
 
 ---
 

@@ -17,9 +17,31 @@
 		<Authors>Patrik Volka</Authors>
 		<Copyright>Copyright © 2023 - 2026 Patrik Volka</Copyright>
 		<Description>OrchardCore modul pro ochranu e-mailů proti spamu a zneužití</Description>
-		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 
+		<!-- Metadata pro GitHub / NuGet -->
+		<!-- Předpona PV. je na nuget.org rezervovaná, ID balíčku se proto liší od názvu modulu -->
+		<PackageId>PatrikVolka.OrchardCore.EmailProtection</PackageId>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageTags>orchardcore;orchard-core;cms;email;email-protection;anti-spam;obfuscation;module</PackageTags>
+		<!-- Anglický popis pro nuget.org (jinak by se použil Description) -->
+		<PackageDescription>Protects email addresses on Orchard Core websites from spam bots. Addresses are obfuscated in the page, or revealed only after the visitor clicks, with a rate limit per IP address. Includes automatic detection and Razor helpers.</PackageDescription>
+		<PackageReadmeFile>PACKAGE.md</PackageReadmeFile>
+		<PackageProjectUrl>https://github.com/patrikvolka/PV.EmailProtectionModule</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/patrikvolka/PV.EmailProtectionModule</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
 	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- Soubory repozitáře – nepatří mezi assety modulu
+		     (OrchardCore.Module.Targets bere jako asset každý EmbeddedResource **\*) -->
+		<EmbeddedResource Remove="*.md;LICENSE;.gitignore;.gitattributes;Localization\.placeholder;build\**" />
+		<None Include="*.md;LICENSE" Exclude="PACKAGE.md" />
+		<!-- README zobrazené na nuget.org -->
+		<None Include="PACKAGE.md" Pack="true" PackagePath="\" />
+		<!-- NuGet načítá jen build/<PackageId>.props; ten importuje soubor, kterým se modul registruje v hostitelské aplikaci -->
+		<None Remove="build\**" />
+		<None Include="build\$(PackageId).props" Pack="true" PackagePath="build\" />
+	</ItemGroup>
 
 	<ItemGroup>
 		<FrameworkReference Include="Microsoft.AspNetCore.App" />

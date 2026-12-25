@@ -5,7 +5,7 @@
     Id = "PV.EmailProtectionModule",
     Author = "Patrik Volka",
     Website = "https://patrik-volka.cz",
-    Version = "3.0.0",
+    Version = "3.0.1",
     Description = "Automaticky chrání emailové adresy před spam boty pomocí XOR obfuskace a JavaScriptu.",
     Dependencies = new[] { "OrchardCore.Contents", "OrchardCore.Settings", "OrchardCore.Resources" },
     Category = "Security",
