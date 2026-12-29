@@ -2,6 +2,14 @@
 
 **English** · [Čeština](README.cs.md)
 
+[![NuGet version](https://img.shields.io/nuget/v/PatrikVolka.OrchardCore.EmailProtection?label=NuGet)](https://www.nuget.org/packages/PatrikVolka.OrchardCore.EmailProtection)
+[![NuGet downloads](https://img.shields.io/nuget/dt/PatrikVolka.OrchardCore.EmailProtection?label=NuGet%20downloads)](https://www.nuget.org/packages/PatrikVolka.OrchardCore.EmailProtection)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+**NuGet package:** [`PatrikVolka.OrchardCore.EmailProtection`](https://www.nuget.org/packages/PatrikVolka.OrchardCore.EmailProtection) · **Module page:** [patrik-volka.cz](https://patrik-volka.cz/en/portfolio/email-protection-module)
+
+`PV.EmailProtectionModule` and `PatrikVolka.OrchardCore.EmailProtection` are the same module: the first is the project name and the Orchard Core feature ID, the second is the package ID on nuget.org, where the `PV.` prefix is reserved. The module is free under the MIT license and needs no license key.
+
 An [Orchard Core](https://orchardcore.net) 3.0 module that protects email addresses published on your website from being harvested by spam bots. It offers two modes:
 
 - **Obfuscation:** the address is encoded in the page and JavaScript turns it into a `mailto:` link in the browser. The visitor does not have to do anything.

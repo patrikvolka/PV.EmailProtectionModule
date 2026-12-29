@@ -2,6 +2,14 @@
 
 [English](README.md) · **Čeština**
 
+[![Verze na NuGetu](https://img.shields.io/nuget/v/PatrikVolka.OrchardCore.EmailProtection?label=NuGet)](https://www.nuget.org/packages/PatrikVolka.OrchardCore.EmailProtection)
+[![Stažení z NuGetu](https://img.shields.io/nuget/dt/PatrikVolka.OrchardCore.EmailProtection?label=NuGet%20downloads)](https://www.nuget.org/packages/PatrikVolka.OrchardCore.EmailProtection)
+[![Licence: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+**Balíček NuGet:** [`PatrikVolka.OrchardCore.EmailProtection`](https://www.nuget.org/packages/PatrikVolka.OrchardCore.EmailProtection) · **Stránka modulu:** [patrik-volka.cz](https://patrik-volka.cz/portfolio-produktu/email-protection-module)
+
+`PV.EmailProtectionModule` a `PatrikVolka.OrchardCore.EmailProtection` je stejný modul: první je název projektu a ID funkce v Orchard Core, druhý ID balíčku na nuget.org, kde je předpona `PV.` rezervovaná. Modul je zdarma pod licencí MIT a nepotřebuje licenční klíč.
+
 Modul pro **Orchard Core 3.0** chrání e-mailové adresy zveřejněné na webu před automatickým sběrem (harvestingem) spamovými roboty. Nabízí dva režimy:
 
 - **Obfuskace:** adresa je ve stránce zakódovaná a JavaScript ji v prohlížeči automaticky převede na `mailto:` odkaz. Návštěvník nemusí nic dělat.

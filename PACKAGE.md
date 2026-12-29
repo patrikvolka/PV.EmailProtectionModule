@@ -36,10 +36,12 @@ For the Czech translation, copy [PV.EmailProtectionModule.cs.po](https://github.
 
 ## Documentation
 
+- Module page: [English](https://patrik-volka.cz/en/portfolio/email-protection-module), [Czech](https://patrik-volka.cz/portfolio-produktu/email-protection-module)
+- Source code: [PV.EmailProtectionModule on GitHub](https://github.com/patrikvolka/PV.EmailProtectionModule)
 - Administrator guide: [English](https://github.com/patrikvolka/PV.EmailProtectionModule/blob/main/GUIDE.md), [Czech](https://github.com/patrikvolka/PV.EmailProtectionModule/blob/main/NAVOD.md)
 - Developer documentation: [English](https://github.com/patrikvolka/PV.EmailProtectionModule/blob/main/README.md), [Czech](https://github.com/patrikvolka/PV.EmailProtectionModule/blob/main/README.cs.md)
 - [Report an issue](https://github.com/patrikvolka/PV.EmailProtectionModule/issues)
 
 The module ID in Orchard Core is `PV.EmailProtectionModule`. The first three numbers of the package version match the Orchard Core version. The fourth is the package revision.
 
-License: MIT
+License: MIT. The module is free, including commercial use, and needs no license key.
