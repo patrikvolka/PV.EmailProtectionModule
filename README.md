@@ -574,25 +574,6 @@ The resources have no `SetVersion` and no minified variants. The settings editor
   are still shown in the editor. The information page points this out.
 - Not all types and public members have XML documentation.
 
-### Publishing to nuget.org
-
-Pushing a tag `v<version>` runs `.github/workflows/publish.yml`, which packs the module and uploads it to nuget.org:
-
-```shell
-git tag v3.0.1.1
-git push origin v3.0.1.1
-```
-
-- The tag must match `<Version>` in the csproj, optionally with a fourth number for the package revision. Only the
-  package version uses that number.
-- A published version cannot be overwritten. Use a higher fourth number for every further release.
-- The package ID is `PatrikVolka.OrchardCore.EmailProtection`, because the `PV.` prefix is reserved on nuget.org. The assembly
-  and the feature ID stay `PV.EmailProtectionModule`. `build/PatrikVolka.OrchardCore.EmailProtection.props` registers the module
-  in the host application; without it, the module would not appear in Features. Its name must match the package ID.
-- Sign-in uses nuget.org Trusted Publishing (workflow file `publish.yml`) and the repository secret `NUGET_USER`
-  with the nuget.org profile name.
-- `PACKAGE.md` is the readme shown on nuget.org. Its links must be absolute.
-
 ---
 
 ## License

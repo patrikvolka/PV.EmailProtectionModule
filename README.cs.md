@@ -574,25 +574,6 @@ Resources nemají `SetVersion` ani minifikované varianty. Editor nastavení na�
   se dál zobrazují v editoru. Informační stránka na to upozorňuje.
 - Typy a veřejné členy nemají všude XML dokumentaci.
 
-### Vydání na nuget.org
-
-Pushnutí tagu `v<verze>` spustí `.github/workflows/publish.yml`, který modul zabalí a nahraje na nuget.org:
-
-```shell
-git tag v3.0.1.1
-git push origin v3.0.1.1
-```
-
-- Tag musí odpovídat `<Version>` v csproj, volitelně se čtvrtým číslem pro revizi balíčku. To se použije jen
-  pro verzi balíčku.
-- Vydanou verzi nelze přepsat. Pro každé další vydání použijte vyšší čtvrté číslo.
-- ID balíčku je `PatrikVolka.OrchardCore.EmailProtection`, protože předpona `PV.` je na nuget.org rezervovaná. Název
-  sestavení i ID funkce zůstávají `PV.EmailProtectionModule`. Soubor `build/PatrikVolka.OrchardCore.EmailProtection.props`
-  registruje modul v hostitelské aplikaci, bez něj by se modul neobjevil ve Funkcích. Jeho název musí odpovídat ID balíčku.
-- Přihlášení zajišťuje Trusted Publishing na nuget.org (soubor workflow `publish.yml`) a secret repozitáře
-  `NUGET_USER` se jménem profilu na nuget.org.
-- `PACKAGE.md` je README zobrazené na nuget.org. Odkazy v něm musí být absolutní.
-
 ---
 
 ## Licence
