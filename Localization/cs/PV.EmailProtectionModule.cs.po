@@ -163,8 +163,8 @@ msgstr "Nastavení modulu ochrany e-mailů"
 
 #: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:12
 msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"
-msgid "Changes will take effect after restarting the application. Some settings may affect website performance."
-msgstr "Změny se projeví po restartu aplikace. Některá nastavení mohou ovlivnit výkon webu."
+msgid "Changes take effect as soon as you save them; the website reloads briefly. Some settings may affect website performance."
+msgstr "Změny platí hned po uložení, web se při tom krátce znovu načte. Některá nastavení mohou ovlivnit výkon webu."
 
 #: PV.EmailProtectionModule\Views\EmailProtectionSettings.Edit.cshtml:21
 msgctxt "PV.EmailProtectionModule.Views.EmailProtectionSettings.Edit"

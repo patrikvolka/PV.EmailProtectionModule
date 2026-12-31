@@ -172,7 +172,7 @@
                 <div class="row">
                     <div class="col-md-6">
                         <ul class="list-unstyled">
-                            <li><strong>${T.status || 'Status'}:</strong> <span class="badge badge-${config.enabled ? 'success' : 'warning'}">${config.enabled ? T.active : T.inactive}</span></li>
+                            <li><strong>${T.status || 'Status'}:</strong> <span class="badge text-bg-${config.enabled ? 'success' : 'warning'}">${config.enabled ? T.active : T.inactive}</span></li>
                             <li><strong>${T.protectionMode || 'Protection mode'}:</strong> ${config.mode === 'RevealOnClick' ? (T.modeReveal || 'Reveal on click') : (T.modeObfuscation || 'Obfuscation')}</li>
                             <li><strong>${T.encryptionKey || 'Encoding Key'}:</strong> ${escapeHtml(config.encryptionKey)}</li>
                             <li><strong>${T.cssClass || 'CSS Class'}:</strong> <code>${escapeHtml(config.cssClass)}</code></li>

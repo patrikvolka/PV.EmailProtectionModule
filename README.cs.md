@@ -509,7 +509,7 @@ hodnota = HEX(klíč) + HEX(bajt₁ XOR klíč) + HEX(bajt₂ XOR klíč) + …
   Modul nemá migrace, obsahové typy ani indexy.
 - Uložení nastavení zavolá `IShellReleaseManager.RequestRelease()`, takže se tenant po uložení znovu načte.
   Editor proto zobrazuje upozornění na restart tenanta (`AddTenantReloadWarningWrapper`). Ruční restart aplikace
-  není potřeba, i když to text v editoru tvrdí.
+  není potřeba.
 - Rate limit režimu „Zobrazit po kliknutí“ je v `IMemoryCache` (klíč `PV.EmailProtection.Reveal:{tenant}:{ip}:{slot}`).
 
 ### Služby a registrace

@@ -509,7 +509,7 @@ value = HEX(key) + HEX(byte₁ XOR key) + HEX(byte₂ XOR key) + …
   The module has no migrations, content types or indexes.
 - Saving the settings calls `IShellReleaseManager.RequestRelease()`, so the tenant is reloaded after saving.
   The editor therefore shows a tenant restart warning (`AddTenantReloadWarningWrapper`). A manual application
-  restart is not needed, even though the editor text says so.
+  restart is not needed.
 - The reveal-on-click rate limit is kept in `IMemoryCache` (key `PV.EmailProtection.Reveal:{tenant}:{ip}:{slot}`).
 
 ### Services and registration
