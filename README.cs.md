@@ -500,7 +500,7 @@ hodnota = HEX(klíč) + HEX(bajt₁ XOR klíč) + HEX(bajt₂ XOR klíč) + …
 | --- | --- |
 | Feature ID | `PV.EmailProtectionModule` (název „Email Protection“, kategorie Security) |
 | Závislosti v manifestu | `OrchardCore.Contents`, `OrchardCore.Settings`, `OrchardCore.Resources` |
-| NuGet | `HtmlAgilityPack` 1.13.0; `OrchardCore.DisplayManagement`, `Module.Targets`, `Navigation.Core`, `ResourceManagement`, `Settings` (3.0.1) |
+| NuGet | `HtmlAgilityPack` 1.13.0; `OrchardCore.DisplayManagement`, `Module.Targets`, `Navigation.Core`, `ResourceManagement`, `Settings` (3.0.2) |
 | Licencování | Open-source pod licencí MIT. Žádná část modulu nevyžaduje licenční klíč. |
 
 ### Datový model

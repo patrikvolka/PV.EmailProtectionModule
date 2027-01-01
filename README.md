@@ -500,7 +500,7 @@ value = HEX(key) + HEX(byte₁ XOR key) + HEX(byte₂ XOR key) + …
 | --- | --- |
 | Feature ID | `PV.EmailProtectionModule` (name "Email Protection", category Security) |
 | Manifest dependencies | `OrchardCore.Contents`, `OrchardCore.Settings`, `OrchardCore.Resources` |
-| NuGet | `HtmlAgilityPack` 1.13.0; `OrchardCore.DisplayManagement`, `Module.Targets`, `Navigation.Core`, `ResourceManagement`, `Settings` (3.0.1) |
+| NuGet | `HtmlAgilityPack` 1.13.0; `OrchardCore.DisplayManagement`, `Module.Targets`, `Navigation.Core`, `ResourceManagement`, `Settings` (3.0.2) |
 | Licensing | Open source under the MIT license. No part of the module requires a license key. |
 
 ### Data model

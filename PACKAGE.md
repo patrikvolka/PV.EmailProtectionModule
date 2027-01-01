@@ -1,6 +1,6 @@
 # Email Protection for Orchard Core
 
-Protects email addresses published on an [Orchard Core](https://orchardcore.net/) 3.0.1 (.NET 10) website from being harvested by spam bots. The stored content does not change; addresses are protected when the page is rendered.
+Protects email addresses published on an [Orchard Core](https://orchardcore.net/) 3.0.2 (.NET 10) website from being harvested by spam bots. The stored content does not change; addresses are protected when the page is rendered.
 
 ## Two protection modes
 

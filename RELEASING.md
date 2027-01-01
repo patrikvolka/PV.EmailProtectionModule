@@ -7,8 +7,8 @@ For the maintainer. To install the module, see [README.md](README.md).
 Pushing a tag `v<version>` runs `.github/workflows/publish.yml`, which packs the module and uploads it to nuget.org:
 
 ```shell
-git tag v3.0.1.1
-git push origin v3.0.1.1
+git tag v3.0.2.1
+git push origin v3.0.2.1
 ```
 
 - The tag must match `<Version>` in the csproj, optionally with a fourth number for the package revision. Only the
@@ -28,8 +28,8 @@ Pro správce modulu. Instalaci popisuje [README.cs.md](README.cs.md).
 Pushnutí tagu `v<verze>` spustí `.github/workflows/publish.yml`, který modul zabalí a nahraje na nuget.org:
 
 ```shell
-git tag v3.0.1.1
-git push origin v3.0.1.1
+git tag v3.0.2.1
+git push origin v3.0.2.1
 ```
 
 - Tag musí odpovídat `<Version>` v csproj, volitelně se čtvrtým číslem pro revizi balíčku. To se použije jen
