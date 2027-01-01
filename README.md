@@ -578,4 +578,4 @@ The resources have no `SetVersion` and no minified variants. The settings editor
 
 ## License
 
-This module is open source under the [MIT](LICENSE) license. Copyright © 2023–2026 Patrik Volka.
+This module is open source under the [MIT](LICENSE) license. Copyright © 2023–present Patrik Volka.

@@ -578,4 +578,4 @@ Resources nemají `SetVersion` ani minifikované varianty. Editor nastavení na�
 
 ## Licence
 
-Modul je open-source pod licencí [MIT](LICENSE). Copyright © 2023–2026 Patrik Volka.
+Modul je open-source pod licencí [MIT](LICENSE). Copyright © 2023–současnost Patrik Volka.

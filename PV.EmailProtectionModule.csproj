@@ -15,7 +15,7 @@
 		<!-- Volitelně můžete přidat i další metadata -->
 		<Company>Patrik Volka</Company>
 		<Authors>Patrik Volka</Authors>
-		<Copyright>Copyright © 2023 - 2026 Patrik Volka</Copyright>
+		<Copyright>Copyright © 2023 - $([System.DateTime]::Now.Year) Patrik Volka</Copyright>
 		<Description>OrchardCore modul pro ochranu e-mailů proti spamu a zneužití</Description>
 
 		<!-- Metadata pro GitHub / NuGet -->
